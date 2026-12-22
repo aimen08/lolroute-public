@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LoL Route download</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A free Windows app that sends your game around a jammed internet route. Download the no-key version for League of Legends, or the open source version for your own server.">
+<meta property="og:title" content="LoL Route: a way around evening lag">
+<meta property="og:description" content="Free Windows app. No key needed for League of Legends, or open source with your own server.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aimen08.github.io/lolroute-public/">
+<meta property="og:image" content="https://aimen08.github.io/lolroute-public/img/nokey-on.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17191c">
+<link rel="icon" href="img/icon.png">
+<style>
+:root{color-scheme:dark;--bg:#17191c;--deep:#101214;--ink:#f4f5f0;--soft:#b4b9b5;--rule:#363b3e;--lime:#bbf64a;--dark:#141814;--red:#ff7d62}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,56px)}h2{font-size:clamp(28px,3.4vw,40px)}h3{font-size:22px}
+p{margin:0;max-width:66ch}a{color:inherit;text-underline-offset:3px}a:hover{color:var(--lime)}
+img{display:block;max-width:100%;height:auto;border-radius:12px;border:1px solid var(--rule)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.band{padding:clamp(44px,6vw,88px) max(5vw,18px)}.band>*{max-width:1180px;margin-inline:auto}
+.soft{color:var(--soft)}.deep{background:var(--deep)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding:0 max(5vw,18px)}
+nav div{max-width:1180px;margin:auto;display:flex;align-items:center;gap:4px 24px;min-height:62px}
+nav b{display:flex;align-items:center;gap:10px;font-size:20px;margin-right:auto}nav img{width:34px;border:0;border-radius:0}
+nav a{text-decoration:none;padding:10px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 26px;border-radius:28px;font-weight:700;text-decoration:none;text-align:center;border:2px solid var(--lime)}
+.lime,.lime:hover{background:var(--lime);color:var(--dark)}.lime:hover{background:#d0ff72}.line:hover{background:#2a3024}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,60px);align-items:center}
+.hero>div{display:grid;gap:22px}.row{display:flex;flex-wrap:wrap;gap:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px}
+.pick{border-radius:18px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:16px;background:#212529}
+.pick.main{background:var(--lime);color:var(--dark)}.pick.main a:not(.btn):hover{color:#000}
+.pick.main .btn,.pick.main .btn:hover{background:var(--dark);border-color:var(--dark);color:var(--lime)}
+.pick ul{margin:0;padding-left:20px;display:grid;gap:6px;flex:1}.pick .btn{align-self:flex-start}
+.how{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:32px}
+.stage{background:var(--bg);border:1px solid var(--rule);border-radius:18px;padding:16px}
+.stage svg{display:block;width:100%;height:auto;font:700 19px "Segoe UI",system-ui,sans-serif}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--deep);border-radius:28px;padding:5px}
+.tabs button{font:inherit;font-size:16px;font-weight:600;line-height:1.2;min-height:46px;border:0;border-radius:24px;background:none;color:var(--ink);cursor:pointer;padding:6px 10px}
+.tabs button[aria-pressed=true]{background:var(--lime);color:var(--dark)}
+#say{min-height:5em;padding:12px 6px 0}
+.off .on-only,.on .off-only{display:none}
+dl{margin:0;display:grid;gap:22px}dt{font-weight:700;font-size:20px}dd{margin:4px 0 0;color:var(--soft)}
+.steps{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;gap:8px;align-content:start}
+.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--lime);color:var(--dark);font-weight:700;display:grid;place-items:center}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}figure{margin:0}figcaption{color:var(--soft);font-size:15px;margin-top:10px}
+.note{margin-top:32px;border-top:1px solid var(--rule);padding-top:20px}
+details{border-top:1px solid var(--rule);padding:4px 0}details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:700;font-size:19px;padding:14px 0}details p{padding-bottom:18px;color:var(--soft)}
+footer{font-size:15px}footer>*+*{margin-top:12px}
+@media(max-width:860px){.hero,.two,.how,.shots,.steps{grid-template-columns:minmax(0,1fr)}nav a.x{display:none}}
+@media(max-width:460px){.btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div><b><img src="img/icon.png" alt="" width="34" height="34">LoL Route</b><a class="x" href="#how">How it works</a><a class="x" href="#nokey">Set up</a><a class="x" href="#open">Open source</a><a href="#download">Download</a></div></nav>
+
+<header class="band"><div class="hero">
+<div>
+<h1>A way around evening lag</h1>
+<p>LoL Route is a free Windows app. When your internet provider's road to the game servers is jammed, it sends your game over a different one.</p>
+<div class="row">
+<a class="btn lime" href="https://github.com/aimen08/lolroute-public/releases/latest/download/LoL-Route-Public.exe">Download, no key needed</a>
+<a class="btn line" href="https://github.com/aimen08/lolroute-open/releases/latest/download/LoL-Route.exe">Download open source</a>
+</div>
+<p class="soft">Windows 10 or 11. One file, no installer. <a href="#download">Which one should I take?</a></p>
+</div>
+<img src="img/nokey-on.png" width="1120" height="840" alt="The no-key app while connected, showing a League ping of 46 ms and 0% packet loss through the relay in Belgium">
+</div></header>
+
+<section class="band deep" id="download">
+<h2>Two versions. Pick the one that fits you.</h2>
+<div class="two">
+<div class="pick main"><h3>No key: just press Connect</h3>
+<p>For League of Legends players who want it to work right away.</p>
+<ul><li>Uses our shared server in Belgium</li><li>No account, no key and nothing to pay</li><li>Only League goes through it. Everything else stays on your normal internet</li><li>1 GB a day for each player, about 16 hours of play</li></ul>
+<a class="btn" href="https://github.com/aimen08/lolroute-public/releases/latest/download/LoL-Route-Public.exe">Download the no-key app</a>
+<a href="https://github.com/aimen08/lolroute-public/releases">All versions and checksums</a></div>
+<div class="pick"><h3>Open source: use your own server</h3>
+<p>For any online game, if you have a small rented server (a VPS) or are happy to get one.</p>
+<ul><li>You are the only person on your server</li><li>Send every game through it, or League only</li><li>Sets the server up for you and tests which city is fastest</li><li>The app is free. You pay your provider for the server</li></ul>
+<a class="btn lime" href="https://github.com/aimen08/lolroute-open/releases/latest/download/LoL-Route.exe">Download the open source app</a>
+<a href="https://github.com/aimen08/lolroute-open">See the code on GitHub</a></div>
+</div>
+</section>
+
+<section class="band" id="how">
+<h2>How it works</h2>
+<div class="how">
+<div class="stage on" id="stage">
+<svg viewBox="0 0 480 310" role="img" aria-label="Diagram: your PC on the left, the game server on the right. The direct road between them is jammed. LoL Route goes around it through a relay.">
+<g fill="none" stroke-width="3">
+<path id="direct" d="M92 215H388" stroke="#ff7d62" stroke-dasharray="4 8"/>
+<g class="on-only" stroke="#bbf64a"><path id="a" d="M78 180Q110 70 212 58"/><path id="b" d="M88 188Q130 92 212 74"/><path id="c" d="M94 200Q150 116 212 90"/><path id="d" d="M268 74Q380 84 414 180"/></g>
+</g>
+<rect x="190" y="193" width="100" height="44" rx="10" fill="#4a2a24" stroke="#ff7d62" stroke-width="2"/><text x="240" y="221" text-anchor="middle" fill="#ffb3a2">Jammed</text>
+<g class="off-only" fill="#f4f5f0" id="slow"></g>
+<g class="on-only" fill="#bbf64a" id="fast"></g>
+<g class="on-only"><rect x="212" y="42" width="56" height="64" rx="8" fill="#bbf64a"/><path d="M212 63h56M212 85h56" stroke="#141814" stroke-width="3"/><text x="240" y="30" text-anchor="middle" fill="#bbf64a">Relay</text></g>
+<rect x="24" y="182" width="70" height="50" rx="7" fill="#f4f5f0"/><rect x="31" y="189" width="56" height="36" rx="3" fill="#17191c"/><path d="M46 246h26" stroke="#f4f5f0" stroke-width="7" stroke-linecap="round"/><path d="M38 208h12l6-9 8 16 6-7h10" fill="none" stroke="#bbf64a" stroke-width="3"/><text x="59" y="278" text-anchor="middle" fill="#f4f5f0">Your PC</text>
+<rect x="388" y="182" width="62" height="66" rx="8" fill="#f4f5f0"/><path d="M388 204h62M388 226h62" stroke="#17191c" stroke-width="3"/><text x="419" y="278" text-anchor="middle" fill="#f4f5f0">Game</text>
+</svg>
+<div class="tabs"><button id="toff" aria-pressed="false">Without LoL Route</button><button id="ton" aria-pressed="true">With LoL Route</button></div>
+<p id="say" aria-live="polite">Your PC sends three copies of each small game packet to the relay. The relay passes the first one that arrives to the game. One lost copy does not matter.</p>
+</div>
+<dl>
+<div><dt>1. It goes around the jam</dt><dd>Your game travels to a relay server on a better road, then on to the game server. It is carried by WireGuard, a well-known VPN program, and is encrypted as far as the relay.</dd></div>
+<div><dt>2. It keeps looking for the fastest path</dt><dd>Providers split traffic over several links, and only some are jammed. The app keeps timing 24 paths to the relay and uses the fastest ones, up to three at a time. If one turns slow, it moves.</dd></div>
+<div><dt>3. It sends three copies</dt><dd>Small game packets go out three times, about 5 ms apart, in both directions. You only lose a packet if all three copies are lost.</dd></div>
+</dl>
+</div>
+<p class="note soft"><b>What we measured:</b> on an Algérie Télécom line in the evening, December 2026, Google Cloud in Belgium answered in about 40 to 55 ms. The servers we tried at other companies in Europe took 230 to 260 ms. Your line can be different.</p>
+</section>
+
+<section class="band deep">
+<h2>When to use it</h2>
+<div class="two">
+<div><h3>Connect when your ping is high</h3><p class="soft" style="margin-top:10px">It helps most if you lag at busy hours, usually in the evening, and play fine the rest of the day.</p></div>
+<div><h3>Leave it off when your ping is good</h3><p class="soft" style="margin-top:10px">Going through a relay is a longer way. If your normal road is clear, it can add ping. It also can't fix weak Wi-Fi, a busy home connection or a problem on the game's side.</p></div>
+</div>
+</section>
+
+<section class="band" id="nokey">
+<h2>Set up the no-key app</h2>
+<ol class="steps">
+<li><h3>Open the file</h3><p class="soft">Windows may say it protected your PC, because the app is not signed. Choose <b>More info</b>, then <b>Run anyway</b>.</p></li>
+<li><h3>Install WireGuard</h3><p class="soft">The app asks for this once and installs it for you. Press <b>Yes</b> when Windows asks.</p></li>
+<li><h3>Press Connect, then play</h3><p class="soft">Do it before you start League. When you're done, press <b>Disconnect</b>.</p></li>
+</ol>
+<div class="shots">
+<figure><img src="img/nokey-off.png" width="1120" height="840" loading="lazy" alt="The no-key app before connecting, with one large Connect button"><figcaption>Not connected: League uses your normal internet.</figcaption></figure>
+<figure><img src="img/nokey-on.png" width="1120" height="840" loading="lazy" alt="The no-key app connected, with ping, packet loss, traffic and time"><figcaption>Connected: the ping is an estimate until your first match, then it follows what League shows.</figcaption></figure>
+</div>
+</section>
+
+<section class="band deep" id="open">
+<h2>Set up the open source app</h2>
+<p class="soft" style="margin-top:14px">You need a server with Ubuntu or Debian and a public IPv4 address. The smallest size is enough.</p>
+<ol class="steps">
+<li><h3>Find the best place</h3><p class="soft">Press <b>Find the best place to get one</b>. It times 32 data centres from your PC. Run it at the hour you usually lag, or the result means little.</p></li>
+<li><h3>Set up your server</h3><p class="soft">Type its IP address and user, then press <b>Set up my VPS</b>. The app installs the relay. If your provider has a firewall, allow UDP port 51841 there.</p></li>
+<li><h3>Press Connect, then play</h3><p class="soft">Choose <b>All games</b> or <b>League only</b>. With All games, downloads go through your server too, so pause the big ones.</p></li>
+</ol>
+<div class="shots">
+<figure><img src="img/open-places.png" width="1120" height="840" loading="lazy" alt="The open source app's test, listing data centres by total ping"><figcaption>The location test. This one ran at a quiet hour, so the app warns that it should be run again.</figcaption></figure>
+<figure><img src="img/open-setup.png" width="1120" height="840" loading="lazy" alt="The open source app's setup screen, with fields for the server's IP address and user"><figcaption>Setting up the server. The address shown is only an example.</figcaption></figure>
+</div>
+<p class="note"><a href="https://github.com/aimen08/lolroute-open#readme">Read the full guide on GitHub</a></p>
+</section>
+
+<section class="band">
+<h2 style="margin-bottom:28px">Questions</h2>
+<details><summary>Can I get banned for this?</summary><p>LoL Route only changes the road your game's traffic takes. It does not touch the game's files or memory. But it is not approved by Riot Games or any other studio, and some games have rules about VPNs, so using it is your own decision.</p></details>
+<details><summary>What can the shared server see?</summary><p>Like any server, it sees your internet address while you use it. It keeps an anonymous key made by your app, how much data you used and when you last connected. Only League's traffic goes there, not your browsing.</p></details>
+<details><summary>What if the server goes down during a match?</summary><p>The app notices that the relay stopped answering and puts your game back on your normal internet. You may see a short freeze.</p></details>
+<details><summary>Why does it say the relay is full?</summary><p>The shared server takes 100 players at once and has a monthly data limit. Try again in a few minutes. If you reached your own daily limit, it resets at midnight UTC.</p></details>
+<details><summary>How do I remove it?</summary><p>Press Disconnect, close the app and delete the file. You can uninstall WireGuard in Windows Settings if you don't use it for anything else.</p></details>
+</section>
+
+<footer class="band deep soft">
+<p><a href="https://github.com/aimen08/lolroute-open/issues">Report a problem with the open source app</a></p>
+<p>Made by <a href="https://aymenhamza.com">aymenhamza.com</a></p>
+<p>LoL Route was created under Riot Games' "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.</p>
+</footer>
+<script>
+{
+const $=i=>document.getElementById(i),stage=$('stage'),svg=stage.querySelector('svg'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const dot=(path,dur,begin,extra='')=>`<circle r="7"><animateMotion dur="${dur}s" begin="${begin}s" repeatCount="indefinite" ${extra}><mpath href="#${path}"/></animateMotion></circle>`;
+$('slow').innerHTML=[0,1,2,3,4].map(i=>dot('direct',7,-i*1.4,'calcMode="linear" keyPoints="0;.34;.62;1" keyTimes="0;.12;.88;1"')).join('');
+$('fast').innerHTML=['a','b','c'].map((p,i)=>dot(p,1.6,-1.6+i*.12)).join('')+dot('d',1.6,-.8);
+if(still){svg.setCurrentTime(1);svg.pauseAnimations()}
+const text={off:'Your game waits in line on the same jammed road as everyone else. Packets arrive late or get lost, and you see high ping.',on:$('say').textContent};
+const show=m=>{stage.className='stage '+m;$('say').textContent=text[m];$('ton').setAttribute('aria-pressed',m=='on');$('toff').setAttribute('aria-pressed',m=='off')};
+$('ton').onclick=()=>show('on');$('toff').onclick=()=>show('off');
+}
+</script>
+</body>
+</html>
