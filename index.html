@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <title>LoL Route download</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A free Windows app that sends your game around a jammed internet route. Download the no-key version for League of Legends, or the open source version for your own server.">
+<meta name="description" content="A free Windows app that sends your game around a jammed internet route. Download the no-key version for League of Legends and Valorant, or the open source version for your own server.">
 <meta property="og:title" content="LoL Route: a way around evening lag">
-<meta property="og:description" content="Free Windows app. No key needed for League of Legends, or open source with your own server.">
+<meta property="og:description" content="Free Windows app. No key needed for League of Legends and Valorant, or open source with your own server.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aimen08.github.io/lolroute-public/">
 <meta property="og:image" content="https://aimen08.github.io/lolroute-public/img/nokey-off.png?v=3">
@@ -73,15 +73,15 @@ footer{font-size:15px}footer>*+*{margin-top:12px}
 </div>
 <p class="soft">Windows 10 or 11. One file, no installer. <a href="#download">Which one should I take?</a></p>
 </div>
-<figure><img src="img/nokey-off.png?v=3" width="1100" height="760" alt="The new look of the no-key app, with League of Legends chosen and a Connect button"><figcaption>The new look, coming with version 1.3. Today's download looks different but connects the same way.</figcaption></figure>
+<figure><img src="img/nokey-off.png?v=3" width="1100" height="760" alt="The new look of the no-key app, with League of Legends chosen and a Connect button"><figcaption>The new look, coming with version 1.3. Today's download has the old look and is for League only.</figcaption></figure>
 </div></header>
 
 <section class="band deep" id="download">
 <h2>Two versions. Pick the one that fits you.</h2>
 <div class="two">
 <div class="pick main"><h3>No key: just press Connect</h3>
-<p>For League of Legends players who want it to work right away.</p>
-<ul><li>Uses our shared server in Belgium</li><li>No account, no key and nothing to pay</li><li>Only League goes through it. Everything else stays on your normal internet</li><li>1 GB a day for each player, about 16 hours of play</li></ul>
+<p>For League of Legends and Valorant players who want it to work right away.</p>
+<ul><li>Uses our shared server in Belgium</li><li>No account, no key and nothing to pay</li><li>Only your game goes through it. Everything else stays on your normal internet</li><li>Valorant works from version 1.3, coming soon. Today's version is for League</li><li>1 GB a day for each player, about 16 hours of play</li></ul>
 <a class="btn" href="https://github.com/aimen08/lolroute-public/releases/latest/download/LoL-Route-Public.exe">Download the no-key app</a>
 <a href="https://github.com/aimen08/lolroute-public/releases">All versions and checksums</a></div>
 <div class="pick"><h3>Open source: use your own server</h3>
@@ -133,11 +133,11 @@ footer{font-size:15px}footer>*+*{margin-top:12px}
 <ol class="steps">
 <li><h3>Open the file</h3><p class="soft">Windows may say it protected your PC, because the app is not signed. Choose <b>More info</b>, then <b>Run anyway</b>.</p></li>
 <li><h3>Install WireGuard</h3><p class="soft">The app asks for this once and installs it for you. Press <b>Yes</b> when Windows asks.</p></li>
-<li><h3>Press Connect, then play</h3><p class="soft">Do it before you start League. When you're done, press <b>Disconnect</b>.</p></li>
+<li><h3>Press Connect, then play</h3><p class="soft">Do it before you start your game. When you're done, press <b>Disconnect</b>.</p></li>
 </ol>
 <div class="shots">
-<figure><img src="img/nokey-off.png?v=3" width="1100" height="760" loading="lazy" alt="The no-key app before connecting, with one large Connect button"><figcaption>Not connected: League uses your normal internet. New look from version 1.3, which also adds Valorant.</figcaption></figure>
-<figure><img src="img/nokey-on.png?v=3" width="1100" height="760" loading="lazy" alt="The no-key app connected, with ping, packet loss, traffic and time"><figcaption>Connected, with sample numbers. The ping is an estimate until your first match, then it follows what League shows.</figcaption></figure>
+<figure><img src="img/nokey-off.png?v=3" width="1100" height="760" loading="lazy" alt="The no-key app before connecting, with one large Connect button"><figcaption>Version 1.3, not connected: your game uses your normal internet.</figcaption></figure>
+<figure><img src="img/nokey-on.png?v=3" width="1100" height="760" loading="lazy" alt="The no-key app connected, with ping, packet loss, traffic and time"><figcaption>Connected, with sample numbers. In League, the ping is an estimate until your first match, then it follows what the game shows. In Valorant, it is the ping to the relay.</figcaption></figure>
 </div>
 </section>
 
@@ -159,7 +159,7 @@ footer{font-size:15px}footer>*+*{margin-top:12px}
 <section class="band">
 <h2 style="margin-bottom:28px">Questions</h2>
 <details><summary>Can I get banned for this?</summary><p>LoL Route only changes the road your game's traffic takes. It does not touch the game's files or memory. But it is not approved by Riot Games or any other studio, and some games have rules about VPNs, so using it is your own decision.</p></details>
-<details><summary>What can the shared server see?</summary><p>Like any server, it sees your internet address while you use it. It keeps an anonymous key made by your app, how much data you used and when you last connected. Only League's traffic goes there, not your browsing.</p></details>
+<details><summary>What can the shared server see?</summary><p>Like any server, it sees your internet address while you use it. It keeps an anonymous key made by your app, how much data you used and when you last connected. Only your game's traffic goes there, not your browsing.</p></details>
 <details><summary>What if the server goes down during a match?</summary><p>The app notices that the relay stopped answering and puts your game back on your normal internet. You may see a short freeze.</p></details>
 <details><summary>Why does it say the relay is full?</summary><p>The shared server takes 100 players at once and has a monthly data limit. Try again in a few minutes. If you reached your own daily limit, it resets at midnight UTC.</p></details>
 <details><summary>How do I remove it?</summary><p>Press Disconnect, close the app and delete the file. You can uninstall WireGuard in Windows Settings if you don't use it for anything else.</p></details>
