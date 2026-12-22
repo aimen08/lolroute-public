@@ -9,7 +9,7 @@
 <meta property="og:description" content="Free Windows app. No key needed for League of Legends, or open source with your own server.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aimen08.github.io/lolroute-public/">
-<meta property="og:image" content="https://aimen08.github.io/lolroute-public/img/nokey-on.png">
+<meta property="og:image" content="https://aimen08.github.io/lolroute-public/img/nokey-off.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#17191c">
 <link rel="icon" href="img/icon.png">
@@ -32,7 +32,7 @@ nav a{text-decoration:none;padding:10px 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 26px;border-radius:28px;font-weight:700;text-decoration:none;text-align:center;border:2px solid var(--lime)}
 .lime,.lime:hover{background:var(--lime);color:var(--dark)}.lime:hover{background:#d0ff72}.line:hover{background:#2a3024}
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,60px);align-items:center}
-.hero>div{display:grid;gap:22px}.row{display:flex;flex-wrap:wrap;gap:14px}
+.intro{display:grid;gap:22px}.row{display:flex;flex-wrap:wrap;gap:14px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px}
 .pick{border-radius:18px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:16px;background:#212529}
 .pick.main{background:var(--lime);color:var(--dark)}.pick.main a:not(.btn):hover{color:#000}
@@ -64,7 +64,7 @@ footer{font-size:15px}footer>*+*{margin-top:12px}
 <nav><div><b><img src="img/icon.png" alt="" width="34" height="34">LoL Route</b><a class="x" href="#how">How it works</a><a class="x" href="#nokey">Set up</a><a class="x" href="#open">Open source</a><a href="#download">Download</a></div></nav>
 
 <header class="band"><div class="hero">
-<div>
+<div class="intro">
 <h1>A way around evening lag</h1>
 <p>LoL Route is a free Windows app. When your internet provider's road to the game servers is jammed, it sends your game over a different one.</p>
 <div class="row">
@@ -73,7 +73,7 @@ footer{font-size:15px}footer>*+*{margin-top:12px}
 </div>
 <p class="soft">Windows 10 or 11. One file, no installer. <a href="#download">Which one should I take?</a></p>
 </div>
-<img src="img/nokey-on.png" width="1120" height="840" alt="The no-key app while connected, showing a League ping of 46 ms and 0% packet loss through the relay in Belgium">
+<figure><img src="img/nokey-off.png?v=3" width="1100" height="760" alt="The new look of the no-key app, with League of Legends chosen and a Connect button"><figcaption>The new look, coming with version 1.3. Today's download looks different but connects the same way.</figcaption></figure>
 </div></header>
 
 <section class="band deep" id="download">
@@ -136,8 +136,8 @@ footer{font-size:15px}footer>*+*{margin-top:12px}
 <li><h3>Press Connect, then play</h3><p class="soft">Do it before you start League. When you're done, press <b>Disconnect</b>.</p></li>
 </ol>
 <div class="shots">
-<figure><img src="img/nokey-off.png" width="1120" height="840" loading="lazy" alt="The no-key app before connecting, with one large Connect button"><figcaption>Not connected: League uses your normal internet.</figcaption></figure>
-<figure><img src="img/nokey-on.png" width="1120" height="840" loading="lazy" alt="The no-key app connected, with ping, packet loss, traffic and time"><figcaption>Connected: the ping is an estimate until your first match, then it follows what League shows.</figcaption></figure>
+<figure><img src="img/nokey-off.png?v=3" width="1100" height="760" loading="lazy" alt="The no-key app before connecting, with one large Connect button"><figcaption>Not connected: League uses your normal internet. New look from version 1.3, which also adds Valorant.</figcaption></figure>
+<figure><img src="img/nokey-on.png?v=3" width="1100" height="760" loading="lazy" alt="The no-key app connected, with ping, packet loss, traffic and time"><figcaption>Connected, with sample numbers. The ping is an estimate until your first match, then it follows what League shows.</figcaption></figure>
 </div>
 </section>
 
