@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <title>LoL Route download</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A free Windows app that sends your game around a jammed internet route. Download the no-key version for League of Legends and Valorant, or the open source version for your own server.">
+<meta name="description" content="A free Windows app that sends your game around a jammed internet route. 70 games with no key needed, or the open source version for your own server.">
 <meta property="og:title" content="LoL Route: a way around evening lag">
-<meta property="og:description" content="Free Windows app. No key needed for League of Legends and Valorant, or open source with your own server.">
+<meta property="og:description" content="Free Windows app for 70 games. No key needed, or open source with your own server.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aimen08.github.io/lolroute-public/">
-<meta property="og:image" content="https://aimen08.github.io/lolroute-public/img/nokey-off.png?v=5">
+<meta property="og:image" content="https://aimen08.github.io/lolroute-public/img/nokey-off.png?v=6">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#17191c">
-<link rel="icon" href="img/icon.png?v=5">
+<link rel="icon" href="img/icon.png?v=6">
 <style>
 :root{color-scheme:dark;--bg:#17191c;--deep:#101214;--ink:#f4f5f0;--soft:#b4b9b5;--rule:#363b3e;--lime:#bbf64a;--dark:#141814;--red:#ff7d62}
 *{box-sizing:border-box;min-width:0}
@@ -61,7 +61,7 @@ footer{font-size:15px}footer>*+*{margin-top:12px}
 </style>
 </head>
 <body>
-<nav><div><b><img src="img/icon.png?v=5" alt="" width="34" height="34">LoL Route</b><a class="x" href="#how">How it works</a><a class="x" href="#nokey">Set up</a><a class="x" href="#open">Open source</a><a href="#download">Download</a></div></nav>
+<nav><div><b><img src="img/icon.png?v=6" alt="" width="34" height="34">LoL Route</b><a class="x" href="#how">How it works</a><a class="x" href="#nokey">Set up</a><a class="x" href="#open">Open source</a><a href="#download">Download</a></div></nav>
 
 <header class="band"><div class="hero">
 <div class="intro">
@@ -73,20 +73,20 @@ footer{font-size:15px}footer>*+*{margin-top:12px}
 </div>
 <p class="soft">Windows 10 or 11. One file, no installer. <a href="#download">Which one should I take?</a></p>
 </div>
-<figure><img src="img/nokey-off.png?v=5" width="1100" height="760" alt="The no-key app, with League of Legends chosen and a Connect button"><figcaption>The no-key app: pick your game and a server, then press Connect. The numbers are samples.</figcaption></figure>
+<figure><img src="img/nokey-off.png?v=6" width="1200" height="840" alt="The no-key app, with League of Legends chosen and a Connect button"><figcaption>The no-key app: pick your game and a server, then press Connect. The numbers are samples.</figcaption></figure>
 </div></header>
 
 <section class="band deep" id="download">
 <h2>Two versions. Pick the one that fits you.</h2>
 <div class="two">
 <div class="pick main"><h3>No key: just press Connect</h3>
-<p>For League of Legends and Valorant players who want it to work right away.</p>
-<ul><li>Uses our shared servers in Belgium and Madrid. You choose which one</li><li>No account, no key and nothing to pay</li><li>Only your game goes through it. Everything else stays on your normal internet</li><li>Works with League of Legends and Valorant</li><li>1 GB a day for each player, about 16 hours of play</li></ul>
+<p>For players who want it to work right away.</p>
+<ul><li>Uses our shared servers in Belgium and Madrid. You choose which one</li><li>No account, no key and nothing to pay</li><li>Only your game goes through it. Everything else stays on your normal internet</li><li>70 games: League of Legends, Valorant, FC 27, CS2, Fortnite, Call of Duty, Rocket League, Apex and more</li><li>1 GB a day for each player, about 16 hours of League. Some games use more</li></ul>
 <a class="btn" href="https://github.com/aimen08/lolroute-public/releases/latest/download/LoL-Route-Public.exe">Download the no-key app</a>
 <a href="https://github.com/aimen08/lolroute-public/releases">All versions and checksums</a></div>
 <div class="pick"><h3>Open source: use your own server</h3>
 <p>For any online game, if you have a small rented server (a VPS) or are happy to get one.</p>
-<ul><li>You are the only person on your server</li><li>Send every game through it, or League only</li><li>Sets the server up for you and tests which city is fastest</li><li>The app is free. You pay your provider for the server</li></ul>
+<ul><li>You are the only person on your server</li><li>The same 70 games, any other game, or your whole PC</li><li>Sets the server up for you and tests which city is fastest</li><li>The app is free. You pay your provider for the server</li></ul>
 <a class="btn lime" href="https://github.com/aimen08/lolroute-open/releases/latest/download/LoL-Route.exe">Download the open source app</a>
 <a href="https://github.com/aimen08/lolroute-open">See the code on GitHub</a></div>
 </div>
@@ -115,6 +115,7 @@ footer{font-size:15px}footer>*+*{margin-top:12px}
 <div><dt>1. It goes around the jam</dt><dd>Your game travels to a relay server on a better road, then on to the game server. It is carried by WireGuard, a well-known VPN program, and is encrypted as far as the relay.</dd></div>
 <div><dt>2. It keeps looking for the fastest path</dt><dd>Providers split traffic over several links, and only some are jammed. The app keeps timing 24 paths to the relay and uses the fastest ones, up to three at a time. If one turns slow, it moves.</dd></div>
 <div><dt>3. It sends three copies</dt><dd>Small game packets go out three times, about 5 ms apart, in both directions. You only lose a packet if all three copies are lost.</dd></div>
+<div><dt>4. Only the game takes this road</dt><dd>The app sees which program a packet comes from. Your game goes to the relay, web pages and downloads stay on your normal internet. Unless you chose League or Valorant by name, downloads are also held to an even pace while you play, so they do not fill your router.</dd></div>
 </dl>
 </div>
 <p class="note soft"><b>What we measured:</b> on an Algérie Télécom line in the evening, December 2026, Google Cloud in Belgium answered in about 40 to 55 ms. The servers we tried at other companies in Europe took 230 to 260 ms. Your line can be different.</p>
@@ -133,11 +134,13 @@ footer{font-size:15px}footer>*+*{margin-top:12px}
 <ol class="steps">
 <li><h3>Open the file</h3><p class="soft">Windows may say it protected your PC, because the app is not signed. Choose <b>More info</b>, then <b>Run anyway</b>.</p></li>
 <li><h3>Install WireGuard</h3><p class="soft">The app asks for this once and installs it for you. Press <b>Yes</b> when Windows asks.</p></li>
-<li><h3>Pick a server, press Connect, then play</h3><p class="soft">The app shows the ping to Belgium and Madrid. Connect before you start your game. When you're done, press <b>Disconnect</b>.</p></li>
+<li><h3>Press Connect, then play</h3><p class="soft">Leave it on <b>Automatic</b> or choose your game, and pick Belgium or Madrid by its ping. Connect before you start your game. When you're done, press <b>Disconnect</b>.</p></li>
 </ol>
 <div class="shots">
-<figure><img src="img/nokey-off.png?v=5" width="1100" height="760" loading="lazy" alt="The no-key app before connecting, with one large Connect button"><figcaption>Not connected: your game uses your normal internet.</figcaption></figure>
-<figure><img src="img/nokey-on.png?v=5" width="1100" height="760" loading="lazy" alt="The no-key app connected, with ping, packet loss, traffic and time"><figcaption>Connected, with sample numbers. In League, the ping is an estimate until your first match, then it follows what the game shows. In Valorant, it is the ping to the relay.</figcaption></figure>
+<figure><img src="img/nokey-off.png?v=6" width="1200" height="840" loading="lazy" alt="The no-key app before connecting, with one large Connect button"><figcaption>Not connected: your game uses your normal internet.</figcaption></figure>
+<figure><img src="img/nokey-on.png?v=6" width="1200" height="840" loading="lazy" alt="The no-key app connected, with ping, packet loss, traffic and time"><figcaption>Connected, with sample numbers. In a League match, the big number is the ping League itself shows. In other games, it is the ping to the relay, so your in-game ping is higher.</figcaption></figure>
+<figure><img src="img/nokey-matches.png?v=6" width="1200" height="840" loading="lazy" alt="The Matches page, with ping and packet loss for each match"><figcaption>Every match gets a line, so you can compare the relay with your normal internet. The list stays on your PC.</figcaption></figure>
+<figure><img src="img/nokey-options.png?v=6" width="1200" height="840" loading="lazy" alt="The Options page, with switches and Windows settings"><figcaption>Windows settings for games are optional. The app remembers your old values and can put them all back.</figcaption></figure>
 </div>
 </section>
 
@@ -147,11 +150,11 @@ footer{font-size:15px}footer>*+*{margin-top:12px}
 <ol class="steps">
 <li><h3>Find the best place</h3><p class="soft">Press <b>Find the best place to get one</b>. It times 32 data centres from your PC. Run it at the hour you usually lag, or the result means little.</p></li>
 <li><h3>Set up your server</h3><p class="soft">Type its IP address and user, then press <b>Set up my VPS</b>. The app installs the relay. If your provider has a firewall, allow UDP port 51841 there.</p></li>
-<li><h3>Press Connect, then play</h3><p class="soft">Choose <b>All games</b> or <b>League only</b>. With All games, downloads go through your server too, so pause the big ones.</p></li>
+<li><h3>Press Connect, then play</h3><p class="soft">Leave it on <b>Automatic</b> or choose your game. <b>Whole PC</b> sends downloads through your server too, so pause the big ones.</p></li>
 </ol>
 <div class="shots">
-<figure><img src="img/open-places.png?v=3" width="1100" height="760" loading="lazy" alt="The open source app's test, listing data centres by total ping"><figcaption>The location test. This one ran at a quiet hour, so the app warns that it should be run again.</figcaption></figure>
-<figure><img src="img/open-setup.png?v=3" width="1100" height="760" loading="lazy" alt="The open source app's setup screen, with fields for the server's IP address and user"><figcaption>Setting up the server. The address shown is only an example.</figcaption></figure>
+<figure><img src="img/open-places.png?v=6" width="1200" height="820" loading="lazy" alt="The open source app's test, listing data centres by total ping"><figcaption>The location test, with sample numbers from a jammed evening.</figcaption></figure>
+<figure><img src="img/open-on.png?v=6" width="1200" height="820" loading="lazy" alt="The open source app connected through the user's own server"><figcaption>Connected through your own server. The address and numbers are samples.</figcaption></figure>
 </div>
 <p class="note"><a href="https://github.com/aimen08/lolroute-open#readme">Read the full guide on GitHub</a></p>
 </section>
@@ -159,7 +162,8 @@ footer{font-size:15px}footer>*+*{margin-top:12px}
 <section class="band">
 <h2 style="margin-bottom:28px">Questions</h2>
 <details><summary>Can I get banned for this?</summary><p>LoL Route only changes the road your game's traffic takes. It does not touch the game's files or memory. But it is not approved by Riot Games or any other studio, and some games have rules about VPNs, so using it is your own decision.</p></details>
-<details><summary>What can the shared server see?</summary><p>Like any server, it sees your internet address while you use it. It keeps an anonymous key made by your app, how much data you used and when you last connected. While you are connected, the app also sends your ping, packet loss, which of the two games you play and the app's version, so we can see if the server is doing well. For each day it also counts how many minutes you were connected and playing, under a number and not your name or address. Those daily counts are deleted after 60 days. Only your game's traffic goes there, not your browsing.</p></details>
+<details><summary>What can the shared server see?</summary><p>Like any server, it sees your internet address while you use it. It keeps an anonymous key made by your app, how much data you used and when you last connected. While you are connected, the app also sends your ping, packet loss, which game from the list you play and the app's version, so we can see if the server is doing well. For each day it also counts how many minutes you were connected and playing, under a number and not your name or address. Those daily counts are deleted after 60 days. Only your game's traffic goes there, not your browsing. Discord voice goes there only if you switch that on.</p></details>
+<details><summary>My game is not in the list, or does not connect</summary><p>The no-key app carries the 70 games in its list. A few games do not accept players from a rented server; if yours refuses to connect, press Disconnect and play on your normal internet. For any other game, use the open source app with your own server.</p></details>
 <details><summary>What if the server goes down during a match?</summary><p>The app notices that the relay stopped answering and puts your game back on your normal internet. You may see a short freeze.</p></details>
 <details><summary>Why does it say the relay is full?</summary><p>Each server takes 12 players at once and has a monthly data limit. Choose the other server, or try again in a few minutes. If you reached your own daily limit, it resets at midnight UTC.</p></details>
 <details><summary>How do I remove it?</summary><p>Press Disconnect, close the app and delete the file. You can uninstall WireGuard in Windows Settings if you don't use it for anything else.</p></details>
@@ -168,7 +172,7 @@ footer{font-size:15px}footer>*+*{margin-top:12px}
 <footer class="band deep soft">
 <p><a href="https://github.com/aimen08/lolroute-open/issues">Report a problem with the open source app</a></p>
 <p>Made by <a href="https://aymenhamza.com">aymenhamza.com</a></p>
-<p>LoL Route was created under Riot Games' "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.</p>
+<p>LoL Route was created under Riot Games' "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project, and neither do the makers of the other games. Game names and icons belong to their owners.</p>
 </footer>
 <script>
 {
