@@ -1,6 +1,6 @@
 # LoL Route
 
-Sends your game through a faster route when your provider's road is jammed. 70 games, among them League of Legends, Valorant, FC 27, CS2 and Fortnite. Windows only. Free, no key needed.
+Sends your game through a faster route when your provider's road is jammed. 71 games, among them League of Legends, Valorant, FC 27, CS2 and Fortnite. Windows only. Free, no key needed.
 
 **[Download the newest version](https://github.com/aimen08/lolroute-public/releases/latest/download/LoL-Route-Public.exe)**
 
